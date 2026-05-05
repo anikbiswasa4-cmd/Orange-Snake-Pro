@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Snake Pro</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .login-panel { border: 1px solid #333; padding: 40px; border-radius: 12px; background: #111; width: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .logo-placeholder { font-size: 50px; margin-bottom: 20px; }
+        h2 { margin: 10px 0; font-size: 24px; }
+        .btn-wallet { background: #ff6600; color: white; border: none; width: 100%; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin: 20px 0; font-size: 16px; }
+        .separator { color: #666; font-size: 14px; margin: 10px 0; }
+        .hidden { display: none; }
+        #game-section { font-size: 30px; color: #ff6600; }
+        #orange-btn { font-size: 100px; cursor: pointer; user-select: none; transition: 0.1s; }
+        #orange-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="login-panel">
+        <div class="logo-placeholder"></div>
+        <h2>Welcome</h2>
+        <button class="btn-wallet" id="connectBtn">Connect Wallet</button>
+        <div class="separator">OR</div>
+        <p style="font-size: 12px; color: #888;">Login with Orange ID to start earning</p>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <div>Points: <span id="score">0</span></div>
+        <div id="orange-btn"></div>
+        <p style="font-size: 16px; color: #fff;"> !</p>
+    </div>
+
+    <script>
+        //   : Provider Configuration
+        const AUTH_CONFIG = {
+            authCallbackUrl: "https://anikbiswasa4-cmd.github.io/orange-snake-live/",
+            baseUrl: "https://api.bedrockpassport.com"
+        };
+
+        const connectBtn = document.getElementById('connectBtn');
+        const loginScreen = document.getElementById('login-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const scoreDisplay = document.getElementById('score');
+        const orangeBtn = document.getElementById('orange-btn');
+
+        let points = 0;
+
+        //   : Auth Callback Logic ()
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            
+            //  -     
+            if (token) {
+                loginScreen.classList.add('hidden');
+                gameScreen.classList.remove('hidden');
+            }
+        };
+
+        //        
+        connectBtn.onclick = () => {
+            //       
+            //         
+            loginScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+        };
+
+        //   ( )
+        orangeBtn.onclick = () => {
+            points++;
+            scoreDisplay.innerText = points;
+        };
+    </script>
+</body>
+</html>
